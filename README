@@ -1,0 +1,96 @@
+=======================TEMA 1===================================
+
+=================NASURLA KAAN 315CC=============================
+
+Descriere: 
+
+Acest program implementeaza un sistem de gestionare a 
+unui browser web simplificat, care permite navigarea între pagini 
+web, manipularea taburilor, stocarea istoricului de navigare si 
+gestionarea stivelor pentru navigare înainte și înapoi. Toate
+cazurile au fost luate in considerare, astfel incat sa fie luate
+in calcul toate erorile corespunzatoare.
+
+================================================================
+2.1. Functia NEW_TAB
+Se creeaza un tab nou cu o pagina implicita, conform instructiunilor.
+newTab creeaza un tab nou intr-un browser. Initial, se atribuie un ID unic
+tabului, bazat pe numarul de taburi existente. Apoi, aloca memorie pentru un
+nouvtab si il initializaeaza cu o pagina curenta (primit ca argument), precum
+si stive pentru istoricul de pagini vizitate (backward si forward).Scopul este
+indeplinit, tabul este adaugat la lista de taburi a browserului, iar tabul nou
+devine tabul curent.
+_____________________________________________________________________________
+2.2. Functia CLOSE
+Este inchis tabul si se actualizeaza tabul curent. Functia closeTab verific
+dac browserul ai fisierul de iesire sunt valide, apoi cauta tabul curent in
+lista de taburi. Daca tabul nu este gasit sau este invalid, afiseaza "403
+Forbidden". Altfel, determina noul tab curent, care va fi fie tabul anterior,
+fie cel urmator din listă. Aici trebuie mare atentie pentru ca exista acel
+"SAU", pe care nu l-am respectat initial si am realizat destul de tarziu unde
+e problema. In final, tabul este eliminat din lista de taburi.
+__________________________________________________________________________________
+2.3. Functia OPEN <ID>
+Este deschis un tab existent, dupa ID. Incepe de la inceputul listei de taburi
+(nodul santinela head) si parcurge lista circulara. Daca gaseste un tab cu id
+ca cel dat, actualizeaza tabul curent cu acel tab. Daca nu, scrie mesajul "403
+Forbidden".
+__________________________________________________________________________________
+2.4. Functia NEXT
+Pentru aceasta functie am implementat o functie de navigare, care
+primeste 1 pentru a naviga in fata. Astfel, switchTab schimba tab-ul curent
+intr-un browser, intr-o directie data. 
+__________________________________________________________________________________
+2.5. Functia PREV
+Pentru aceasta functie am implementat o functie de navigare, care
+primeste -1 pentru a naviga in spate. Mai intai cauta nodul care conține
+tabul curent in lista de taburi. Daca nu-l gaseste, se opreste. Daca intalneste
+capatul listei sare peste head si continua. In fine, actualizeaza tabul curent
+la tabul din target_node.
+__________________________________________________________________________________
+2.6. Functia PAGE <ID>
+Functia goToPage schimba pagina curenta a unui tab dintr-un browser. Daca pagina
+noua nu exista, scrie "403 Forbidden". Altfel, daca tabul curent are deja o 
+pagina, aceasta este pusa în stiva de "back" (backwardStack), pentru a putea
+reveni ulterior. Apoi, seteaza new_page ca pagina curenta. In fine, goleste 
+stiva de "forward" (forwardStack), deoarece, odata ce ai navigat catre o pagina 
+noua, nu mai are sens sa păstrezi forward history.
+__________________________________________________________________________________
+2.7. Functia BACKWARD
+Verifica daca: tabul curent nu exita. Daca da, scrie "403 Forbidden" in
+fisierul output si iese din functie. Daca exista o pagina curenta: muta
+pagina curenta in stiva de forward (forwardStack). Seteaza noua pagina
+curenta: Scoate o pagina din stiva de backward (pop din backwardStack)
+si o face noua pagina curenta.
+_________________________________________________________________________________
+2.8. Functia FORWARD
+Aceasta functionalitate verifica daca tabul curent nu exista sau stiva de 
+forward a tabului curent e goala. Daca da, scrie "403 Forbidden" in fisierul
+output si iese din functie — adica nu exista vreo pagina inainte la care sa
+dea "forward". Insa daca exista o pagina curenta, muta pagina pe stiva de back
+(backwardStack). Seteaza noua pagina curenta: Scoate o pagina din stiva de 
+forward (pop din forwardStack) si o face noua pagina curenta.
+_________________________________________________________________________________
+2.9. Functia PRINT
+Verifica daca browserul b sau fisierul out sunt NULL — daca da,
+iese imediat. Am incercat sa iau toate cazurile posibile in calcul
+ca sa pot afisa eroarea corespunzatoare, Dupa verific daca lista de
+taburi sau tabul curent sunt NULL — daca da, iese iar. Cauta pozitia
+tabului curent in lista de taburi. Daca gaseste tabul curent: incepe
+sa parcurga taburile incepand de la cel curent, circular (daca ajunge
+la capat, continua de la inceput). Afiseaza ID-ul fiecarui tab intalnit,
+pe parcurs pana cand revine la tabul curent (adica un singur ciclu complet).
+După afisarea ID-urilor taburilor, daca pagina curenta are o descriere, o
+afiseaza si pe ea.
+________________________________________________________________________________
+2.10. Functia PRINT_HISTORY <ID> 
+Permite afisarea istoricului paginilor vizitate pentru un tab
+specificat, inclusiv stiva backward si forward. Cauta in lista
+de tab-uri (pornind de la primul nod) tab-ul cu id == tabId.
+Daca il gaseste, afiseaza intai paginile din forward stack
+(adica site-urile spre care poti merge inainte, dupa ce ai
+dat back). Se afiseaza in ordine (de la baza stivei spre varf).
+Apoi afiseaza pagina curentă (unde ești acum). Apoi afiseaza
+paginile din backward stack (adica site-urile pe care ai fost
+inainte si pe care poti sa le accesezi cu back). Daca nu gaseste
+tab-ul cu tabId, scrie mesajul: 403 Forbidden.
