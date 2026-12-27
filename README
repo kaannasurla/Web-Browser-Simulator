@@ -173,7 +173,3 @@ Example Domain
 ```
 
 The first `403 Forbidden` appears because tab 7 does not exist, and the second because tab 0 cannot be closed.
-
-## Author
-
-Nasurla Kaan, group 315CC
