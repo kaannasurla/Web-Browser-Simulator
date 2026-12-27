@@ -1,96 +1,179 @@
-=======================TEMA 1===================================
+# Web Browser Simulation
 
-=================NASURLA KAAN 315CC=============================
+A simulation of a simplified web browser, written in C and built around **data structures and algorithms**: a circular doubly linked list with a sentinel node, stacks and dynamically allocated arrays, all implemented from scratch with no external libraries.
 
-Descriere: 
+The program manages tabs, page navigation and per-tab history, driven by commands read from a file. It was built as a Data Structures assignment.
 
-Acest program implementeaza un sistem de gestionare a 
-unui browser web simplificat, care permite navigarea între pagini 
-web, manipularea taburilor, stocarea istoricului de navigare si 
-gestionarea stivelor pentru navigare înainte și înapoi. Toate
-cazurile au fost luate in considerare, astfel incat sa fie luate
-in calcul toate erorile corespunzatoare.
+## Data structures and algorithms
 
-================================================================
-2.1. Functia NEW_TAB
-Se creeaza un tab nou cu o pagina implicita, conform instructiunilor.
-newTab creeaza un tab nou intr-un browser. Initial, se atribuie un ID unic
-tabului, bazat pe numarul de taburi existente. Apoi, aloca memorie pentru un
-nouvtab si il initializaeaza cu o pagina curenta (primit ca argument), precum
-si stive pentru istoricul de pagini vizitate (backward si forward).Scopul este
-indeplinit, tabul este adaugat la lista de taburi a browserului, iar tabul nou
-devine tabul curent.
-_____________________________________________________________________________
-2.2. Functia CLOSE
-Este inchis tabul si se actualizeaza tabul curent. Functia closeTab verific
-dac browserul ai fisierul de iesire sunt valide, apoi cauta tabul curent in
-lista de taburi. Daca tabul nu este gasit sau este invalid, afiseaza "403
-Forbidden". Altfel, determina noul tab curent, care va fi fie tabul anterior,
-fie cel urmator din listă. Aici trebuie mare atentie pentru ca exista acel
-"SAU", pe care nu l-am respectat initial si am realizat destul de tarziu unde
-e problema. In final, tabul este eliminat din lista de taburi.
-__________________________________________________________________________________
-2.3. Functia OPEN <ID>
-Este deschis un tab existent, dupa ID. Incepe de la inceputul listei de taburi
-(nodul santinela head) si parcurge lista circulara. Daca gaseste un tab cu id
-ca cel dat, actualizeaza tabul curent cu acel tab. Daca nu, scrie mesajul "403
-Forbidden".
-__________________________________________________________________________________
-2.4. Functia NEXT
-Pentru aceasta functie am implementat o functie de navigare, care
-primeste 1 pentru a naviga in fata. Astfel, switchTab schimba tab-ul curent
-intr-un browser, intr-o directie data. 
-__________________________________________________________________________________
-2.5. Functia PREV
-Pentru aceasta functie am implementat o functie de navigare, care
-primeste -1 pentru a naviga in spate. Mai intai cauta nodul care conține
-tabul curent in lista de taburi. Daca nu-l gaseste, se opreste. Daca intalneste
-capatul listei sare peste head si continua. In fine, actualizeaza tabul curent
-la tabul din target_node.
-__________________________________________________________________________________
-2.6. Functia PAGE <ID>
-Functia goToPage schimba pagina curenta a unui tab dintr-un browser. Daca pagina
-noua nu exista, scrie "403 Forbidden". Altfel, daca tabul curent are deja o 
-pagina, aceasta este pusa în stiva de "back" (backwardStack), pentru a putea
-reveni ulterior. Apoi, seteaza new_page ca pagina curenta. In fine, goleste 
-stiva de "forward" (forwardStack), deoarece, odata ce ai navigat catre o pagina 
-noua, nu mai are sens sa păstrezi forward history.
-__________________________________________________________________________________
-2.7. Functia BACKWARD
-Verifica daca: tabul curent nu exita. Daca da, scrie "403 Forbidden" in
-fisierul output si iese din functie. Daca exista o pagina curenta: muta
-pagina curenta in stiva de forward (forwardStack). Seteaza noua pagina
-curenta: Scoate o pagina din stiva de backward (pop din backwardStack)
-si o face noua pagina curenta.
-_________________________________________________________________________________
-2.8. Functia FORWARD
-Aceasta functionalitate verifica daca tabul curent nu exista sau stiva de 
-forward a tabului curent e goala. Daca da, scrie "403 Forbidden" in fisierul
-output si iese din functie — adica nu exista vreo pagina inainte la care sa
-dea "forward". Insa daca exista o pagina curenta, muta pagina pe stiva de back
-(backwardStack). Seteaza noua pagina curenta: Scoate o pagina din stiva de 
-forward (pop din forwardStack) si o face noua pagina curenta.
-_________________________________________________________________________________
-2.9. Functia PRINT
-Verifica daca browserul b sau fisierul out sunt NULL — daca da,
-iese imediat. Am incercat sa iau toate cazurile posibile in calcul
-ca sa pot afisa eroarea corespunzatoare, Dupa verific daca lista de
-taburi sau tabul curent sunt NULL — daca da, iese iar. Cauta pozitia
-tabului curent in lista de taburi. Daca gaseste tabul curent: incepe
-sa parcurga taburile incepand de la cel curent, circular (daca ajunge
-la capat, continua de la inceput). Afiseaza ID-ul fiecarui tab intalnit,
-pe parcurs pana cand revine la tabul curent (adica un singur ciclu complet).
-După afisarea ID-urilor taburilor, daca pagina curenta are o descriere, o
-afiseaza si pe ea.
-________________________________________________________________________________
-2.10. Functia PRINT_HISTORY <ID> 
-Permite afisarea istoricului paginilor vizitate pentru un tab
-specificat, inclusiv stiva backward si forward. Cauta in lista
-de tab-uri (pornind de la primul nod) tab-ul cu id == tabId.
-Daca il gaseste, afiseaza intai paginile din forward stack
-(adica site-urile spre care poti merge inainte, dupa ce ai
-dat back). Se afiseaza in ordine (de la baza stivei spre varf).
-Apoi afiseaza pagina curentă (unde ești acum). Apoi afiseaza
-paginile din backward stack (adica site-urile pe care ai fost
-inainte si pe care poti sa le accesezi cu back). Daca nu gaseste
-tab-ul cu tabId, scrie mesajul: 403 Forbidden.
+### Data structures
+
+```text
++----------------------------------------------------+
+|                                                    |
++-> [sentinel] <-> [tab 0] <-> [tab 1] <-> [tab 2] <-+
+                                  |
+                                  +-- backwardStack: top -> page -> page -> NULL
+                                  +-- currentPage:   page
+                                  +-- forwardStack:  top -> page -> NULL
+```
+
+| Structure | Where it is used | Why |
+| --- | --- | --- |
+| Circular doubly linked list with a sentinel (`tabList`) | open tabs | O(1) append and O(1) removal of a known node; traversal in both directions; no special cases at the ends |
+| Stack, as a singly linked list (`stack`) | each tab's backward and forward history | the last page visited is the first one returned to (LIFO); O(1) `push` and `pop` |
+| Dynamically allocated array (`allPages`) | available pages | the number of pages is only known at run time; stacks hold only pointers, so pages are never copied |
+
+### Algorithms
+
+- **Two-stack navigation.** `BACKWARD` pushes the current page onto `forwardStack` and pops the new one from `backwardStack`. `FORWARD` does the reverse. `PAGE` pushes the current page onto `backwardStack` and clears `forwardStack`.
+- **Circular traversal.** `NEXT` and `PREV` find the current tab's node, move to its neighbour and skip the sentinel. `PRINT` starts at the current tab and stops after one full cycle.
+- **Linear search.** Tabs are looked up by ID in the list, and pages by ID in the array.
+- **List removal.** `CLOSE` picks the new current tab, frees the closed tab's stacks, then relinks the neighbouring nodes.
+
+### Complexity
+
+| Operation | Time | Dominant step |
+| --- | --- | --- |
+| `NEW_TAB` | O(1) | append to the end of the list |
+| `BACKWARD`, `FORWARD` | O(1) | one `pop` and one `push` |
+| `OPEN`, `NEXT`, `PREV` | O(T) | finding the tab in the list |
+| `PRINT` | O(T) | traversing the whole list |
+| `CLOSE` | O(T + H) | finding the tab and freeing its history |
+| `PAGE` | O(P + F) | finding the page and clearing the forward stack |
+| `PRINT_HISTORY` | O(T + H) | finding the tab and traversing its stacks |
+
+T = number of tabs, P = number of pages, F = size of the forward stack, H = length of the tab's history.
+
+## Features
+
+- open, close and switch between tabs
+- circular navigation between tabs (next / previous)
+- visit pages by ID
+- go back and forward, independently for each tab
+- print the open tabs and the history of a tab
+- report operations that are not allowed with `403 Forbidden`
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| `tema1.c` | full source code |
+| `Makefile` | build, run and clean rules |
+| `README.md` | project documentation |
+
+## Build and run
+
+You need `gcc` and `make`.
+
+```bash
+git clone https://github.com/kaannasurla/Web-Browser-Simulation.git
+cd Web-Browser-Simulation
+make build
+```
+
+Create a file named `tema1.in` in the same directory (the format is described below), then run:
+
+```bash
+make run
+cat tema1.out
+```
+
+| Command | Effect |
+| --- | --- |
+| `make build` | compiles `tema1.c` into the `tema1` executable |
+| `make run` | runs the program |
+| `make` | compiles and creates `tema1.out` if it does not exist |
+| `make clean` | deletes the executable |
+
+> **Note:** `tema1.in` is not included in the repository. If it is missing, the program stops with a `Segmentation fault`.
+
+## Input format
+
+```text
+<number of pages>
+<page ID> <URL>
+<description>
+...
+<number of commands>
+<command>
+...
+```
+
+- A URL can have at most 49 characters and cannot contain spaces.
+- A description takes a single line of at most 998 characters.
+
+## Commands
+
+| Command | Description | `403 Forbidden` if |
+| --- | --- | --- |
+| `NEW_TAB` | opens a tab on the default page and makes it current | – |
+| `CLOSE` | closes the current tab and switches to the one on its left | the current tab has ID 0 |
+| `OPEN <ID>` | switches to the tab with the given ID | the tab does not exist |
+| `NEXT` | switches to the next tab, wrapping around | – |
+| `PREV` | switches to the previous tab, wrapping around | – |
+| `PAGE <ID>` | opens the page in the current tab and clears the forward history | the page does not exist |
+| `BACKWARD` | goes back to the previous page | there is no previous page |
+| `FORWARD` | goes forward to the next page | there is no next page |
+| `PRINT` | prints the tab IDs, starting with the current tab, then the current page's description | – |
+| `PRINT_HISTORY <ID>` | prints the URLs in the given tab's history | the tab does not exist |
+
+The program starts with a single tab, with ID 0, open on the default page `https://acs.pub.ro/` (description: `Computer Science`). The IDs of closed tabs are not reused.
+
+`PRINT_HISTORY` prints, in order:
+
+1. the pages in the forward stack, from top to bottom
+2. the current page
+3. the pages in the backward stack, from top to bottom
+
+## Example
+
+`tema1.in`
+
+```text
+3
+1 https://example.com/
+Example Domain
+2 https://wikipedia.org/
+Free encyclopedia
+3 https://github.com/
+Code hosting
+14
+PAGE 1
+PAGE 2
+PAGE 3
+BACKWARD
+BACKWARD
+PRINT
+PRINT_HISTORY 0
+NEW_TAB
+PAGE 3
+PRINT
+OPEN 7
+PREV
+CLOSE
+PRINT
+```
+
+`tema1.out`
+
+```text
+0 
+Example Domain
+https://wikipedia.org/
+https://github.com/
+https://example.com/
+https://acs.pub.ro/
+1 0 
+Code hosting
+403 Forbidden
+403 Forbidden
+0 1 
+Example Domain
+```
+
+The first `403 Forbidden` appears because tab 7 does not exist, and the second because tab 0 cannot be closed.
+
+## Author
+
+Nasurla Kaan, group 315CC
